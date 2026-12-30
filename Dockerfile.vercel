@@ -1,0 +1,8 @@
+# Hosts the QC review screen only; the rest of the pipeline runs from the command line.
+FROM python:3.12-slim
+WORKDIR /app
+RUN pip install --no-cache-dir streamlit==1.50.0
+COPY . .
+RUN python src/database/init_db.py && python src/database/seed_review_queue.py
+# Only /tmp is writable at runtime, so reviews are reset when the instance restarts.
+CMD ["sh", "-c", "cp data/pipeline.db /tmp/pipeline.db && exec streamlit run src/qc/qc_app.py --server.port=80 --server.address=0.0.0.0 --server.headless=true --browser.gatherUsageStats=false -- --db /tmp/pipeline.db"]
