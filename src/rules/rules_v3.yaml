@@ -1,0 +1,38 @@
+version: "v3"
+description: "Refines short-message handling: route genuine ambiguity to review instead of guessing, and stop voicemail boilerplate from overriding explicit signals"
+categories:
+  hot_lead:
+    description: "Contact shows clear buying intent, urgency, or requests a tour/offer."
+    signals:
+      - "asks to schedule a tour or viewing"
+      - "asks about price with intent to move forward"
+      - "explicitly says ready to make an offer"
+      - "requests a callback urgently"
+  nurture:
+    description: "Contact is interested but not ready to act now."
+    signals:
+      - "says still thinking or comparing options"
+      - "asks for more listings without urgency"
+      - "says not ready yet"
+  not_interested:
+    description: "Contact explicitly declines further contact or has resolved their need elsewhere."
+    signals:
+      - "asks to stop contact or be removed from list"
+      - "states they already purchased elsewhere"
+  wrong_number:
+    description: "Contact indicates this is not the intended recipient or never inquired."
+    signals:
+      - "says wrong number or never inquired"
+short_message_guidance: >
+  A single short message with no other context and no explicit signal (no tour, no offer, no
+  urgency, no decline, no "wrong number") is genuinely ambiguous. Do not guess a label for it.
+  Set confidence to "low" and choose the label that best fits the literal words, but do not
+  treat a low-confidence short message as equivalent to a longer message with clear signal.
+  Content such as "send me more options" or "more info please" on its own, with nothing else
+  in the thread, is this kind of case.
+voicemail_guidance: >
+  Generic voicemail phrasing such as "calling about the property listing, please call me back"
+  or "I missed your call, try me back whenever" carries no classification signal by itself and
+  must never override an explicit statement elsewhere in the thread. If an SMS or call transcript
+  says "wrong number," "never inquired," or similar, that explicit statement always wins over
+  generic voicemail language, regardless of what the voicemail says.

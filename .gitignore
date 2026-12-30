@@ -1,0 +1,7 @@
+data/pipeline.db
+data/pipeline_backup_before_scal*
+logs/pipeline.jsonl
+.env
+venv/
+__pycache__/
+.pytest_cache/

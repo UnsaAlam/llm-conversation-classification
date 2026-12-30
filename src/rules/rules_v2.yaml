@@ -1,0 +1,31 @@
+version: "v2"
+description: "Adds explicit guidance for short, low-context messages"
+categories:
+  hot_lead:
+    description: "Contact shows clear buying intent, urgency, or requests a tour/offer."
+    signals:
+      - "asks to schedule a tour or viewing"
+      - "asks about price with intent to move forward"
+      - "explicitly says ready to make an offer"
+      - "requests a callback urgently"
+  nurture:
+    description: "Contact is interested but not ready to act now."
+    signals:
+      - "says still thinking or comparing options"
+      - "asks for more listings without urgency"
+      - "says not ready yet"
+  not_interested:
+    description: "Contact explicitly declines further contact or has resolved their need elsewhere."
+    signals:
+      - "asks to stop contact or be removed from list"
+      - "states they already purchased elsewhere"
+  wrong_number:
+    description: "Contact indicates this is not the intended recipient or never inquired."
+    signals:
+      - "says wrong number or never inquired"
+short_message_guidance: >
+  When the conversation is a single short message with no other context, do not infer urgency
+  that is not stated. A short request like "send me more options" or "more info please" is
+  nurture, not hot_lead, unless it explicitly names a tour, an offer, a price with urgency, or
+  a request to be contacted immediately. When genuinely ambiguous, prefer nurture over hot_lead
+  or wrong_number, since it carries the least risk of a wrong downstream action.
