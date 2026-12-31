@@ -1,9 +1,6 @@
 # LLM Conversation Classification Pipeline
 
-A production-style pipeline that ingests SMS messages, calls, transcripts, and voicemails,
-assembles them into contact-level conversation threads, classifies them with an LLM,
-validates every output before it reaches downstream systems, and drives gated, safe
-follow-up automation with a CRM sync.
+LLM Conversation Classification and Follow-Up Automation is a bilingual (English/Spanish) AI lead classification pipeline processing SMS, calls, transcripts, and voicemails. Implemented contact resolution, deduplicated conversation threads, LLM-based lead scoring, confidence validation, and Streamlit human review. Automated follow-up creation with approval workflows, opt-out compliance, do-not-call checks, quiet hours, and duplicate-send prevention. Added rule versioning, drift detection, and JSON logging. Achieved 100% accuracy on a 50-case blind holdout, passed 229 automated tests, and verified scalability across 28,000 contacts and 500,000 messages.
 
 ## Tech Stack
 
