@@ -5,6 +5,17 @@ assembles them into contact-level conversation threads, classifies them with an 
 validates every output before it reaches downstream systems, and drives gated, safe
 follow-up automation with a CRM sync.
 
+## Tech Stack
+
+| Area | Tools |
+|---|---|
+| Language | Python |
+| AI | Google Gemini API |
+| Review interface | Streamlit |
+| Data | SQLite, pandas, PyYAML rules |
+| Integrations | Quo, Monday.com |
+| Testing and deployment | pytest, Vercel |
+
 ## What it does
 
 1. Ingests contact and conversation data from a messaging source (Quo) and syncs lead status to a CRM (Monday.com)
